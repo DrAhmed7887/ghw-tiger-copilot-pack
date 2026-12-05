@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiger Cloud &amp; TimescaleDB Challenge Dashboard</title>
+  <style>
+    :root { --bg: #0f172a; --panel: #1e293b; --line: #334155; --fg: #f8fafc; --muted: #94a3b8; --accent: #facc15; --ok: #22c55e; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); padding: 24px; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .badge { background: #14532d; color: #bbf7d0; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .val { font-size: 1.45rem; font-weight: 700; margin-top: 6px; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.9rem; }
+    th { background: #0b1220; color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Tiger Cloud &amp; TimescaleDB Challenge Console</h1>
+        <div style="color: var(--muted); font-size: 0.9rem;">Hypertables + Continuous Aggregates + Simulated IoT + Real-Time Financial OHLCV</div>
+      </div>
+      <span class="badge">TimescaleDB PG16 Verified</span>
+    </header>
+    <div class="grid" id="summary-cards"></div>
+    <section>
+      <h2>IoT Sensor Continuous Aggregate (sensor_hourly_summary)</h2>
+      <table>
+        <thead><tr><th>Sensor ID</th><th>Type</th><th>Location</th><th>Avg Temp (C)</th><th>Max Temp (C)</th><th>Avg CPU (%)</th><th>Samples</th></tr></thead>
+        <tbody id="iot-body"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Financial Real-Time 1-Min Candles (one_min_candle)</h2>
+      <table>
+        <thead><tr><th>Bucket (UTC)</th><th>Symbol</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th><th>Ticks</th></tr></thead>
+        <tbody id="candle-body"></tbody>
+      </table>
+    </section>
+  </div>
+  <script>
+    const DATA = {"generated_at": "2026-12-05T14:35:58.244994+00:00", "hypertables": [{"hypertable_name": "crypto_ticks", "num_chunks": 1, "compression_enabled": false}, {"hypertable_name": "sensor_data", "num_chunks": 3, "compression_enabled": false}], "continuous_aggregates": [{"view_name": "one_min_candle", "materialized_only": true}, {"view_name": "sensor_hourly_summary", "materialized_only": true}], "iot_summary": [{"sensor_id": 1, "type": "thermostat", "location": "ward-a", "avg_temp": 21.47, "max_temp": 23.3, "avg_cpu": 42.0, "total_samples": 1440}, {"sensor_id": 2, "type": "cold-chain", "location": "pharmacy-fridge", "avg_temp": 4.19, "max_temp": 4.8, "avg_cpu": 44.5, "total_samples": 1440}, {"sensor_id": 3, "type": "air-quality", "location": "icu-bay-2", "avg_temp": 21.97, "max_temp": 23.1, "avg_cpu": 41.0, "total_samples": 1440}, {"sensor_id": 4, "type": "edge-gateway", "location": "server-rack-1", "avg_temp": 42.15, "max_temp": 44.5, "avg_cpu": 40.5, "total_samples": 1440}], "candles": [{"bucket": "2026-12-05T14:39:00+00:00", "symbol": "BTC/USD", "open": 96412.04, "high": 96609.78, "low": 96412.04, "close": 96609.78, "volume": 50.6, "tick_count": 2}, {"bucket": "2026-12-05T14:39:00+00:00", "symbol": "ETH/USD", "open": 3646.67, "high": 3654.15, "low": 3646.67, "close": 3654.15, "volume": 50.6, "tick_count": 2}, {"bucket": "2026-12-05T14:39:00+00:00", "symbol": "SOL/USD", "open": 224.79, "high": 225.26, "low": 224.79, "close": 225.26, "volume": 50.6, "tick_count": 2}, {"bucket": "2026-12-05T14:38:00+00:00", "symbol": "BTC/USD", "open": 96329.84, "high": 96329.84, "low": 96300.46, "close": 96300.46, "volume": 91.1, "tick_count": 2}, {"bucket": "2026-12-05T14:38:00+00:00", "symbol": "ETH/USD", "open": 3643.56, "high": 3643.56, "low": 3642.45, "close": 3642.45, "volume": 91.1, "tick_count": 2}, {"bucket": "2026-12-05T14:38:00+00:00", "symbol": "SOL/USD", "open": 224.6, "high": 224.6, "low": 224.53, "close": 224.53, "volume": 91.1, "tick_count": 2}, {"bucket": "2026-12-05T14:37:00+00:00", "symbol": "BTC/USD", "open": 96726.91, "high": 96726.91, "low": 96493.76, "close": 96493.76, "volume": 74.9, "tick_count": 2}, {"bucket": "2026-12-05T14:37:00+00:00", "symbol": "ETH/USD", "open": 3658.58, "high": 3658.58, "low": 3649.76, "close": 3649.76, "volume": 74.9, "tick_count": 2}, {"bucket": "2026-12-05T14:37:00+00:00", "symbol": "SOL/USD", "open": 225.53, "high": 225.53, "low": 224.99, "close": 224.99, "volume": 74.9, "tick_count": 2}, {"bucket": "2026-12-05T14:36:00+00:00", "symbol": "BTC/USD", "open": 96931.56, "high": 96931.56, "low": 96931.56, "close": 96931.56, "volume": 0.0, "tick_count": 1}, {"bucket": "2026-12-05T14:36:00+00:00", "symbol": "ETH/USD", "open": 3666.32, "high": 3666.32, "low": 3666.32, "close": 3666.32, "volume": 0.0, "tick_count": 1}, {"bucket": "2026-12-05T14:36:00+00:00", "symbol": "SOL/USD", "open": 226.01, "high": 226.01, "low": 226.01, "close": 226.01, "volume": 0.0, "tick_count": 1}]};
+    const cards = document.getElementById("summary-cards");
+    const items = [
+      ["Hypertables", DATA.hypertables.map(h => h.hypertable_name + " (" + h.num_chunks + " chunks)").join(", ")],
+      ["Continuous Aggregates", DATA.continuous_aggregates.map(c => c.view_name).join(", ")],
+      ["IoT Samples Aggregated", String(DATA.iot_summary.reduce((a, b) => a + b.total_samples, 0))],
+      ["OHLCV 1-Min Candles", String(DATA.candles.length)]
+    ];
+    for (const [k, v] of items) {
+      const card = document.createElement("div");
+      card.className = "card";
+      const lbl = document.createElement("div");
+      lbl.className = "label";
+      lbl.textContent = k;
+      const val = document.createElement("div");
+      val.className = "val";
+      val.style.fontSize = v.length > 18 ? "1.0rem" : "1.45rem";
+      val.textContent = v;
+      card.append(lbl, val);
+      cards.appendChild(card);
+    }
+    function addRows(tbodyId, rows, keys) {
+      const tbody = document.getElementById(tbodyId);
+      for (const r of rows) {
+        const tr = document.createElement("tr");
+        for (const key of keys) {
+          const td = document.createElement("td");
+          td.textContent = String(r[key]);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    }
+    addRows("iot-body", DATA.iot_summary, ["sensor_id", "type", "location", "avg_temp", "max_temp", "avg_cpu", "total_samples"]);
+    addRows("candle-body", DATA.candles, ["bucket", "symbol", "open", "high", "low", "close", "volume", "tick_count"]);
+  </script>
+</body>
+</html>

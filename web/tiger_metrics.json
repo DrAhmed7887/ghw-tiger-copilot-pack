@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-05T14:35:58.244994+00:00",
+  "hypertables": [
+    {
+      "hypertable_name": "crypto_ticks",
+      "num_chunks": 1,
+      "compression_enabled": false
+    },
+    {
+      "hypertable_name": "sensor_data",
+      "num_chunks": 3,
+      "compression_enabled": false
+    }
+  ],
+  "continuous_aggregates": [
+    {
+      "view_name": "one_min_candle",
+      "materialized_only": true
+    },
+    {
+      "view_name": "sensor_hourly_summary",
+      "materialized_only": true
+    }
+  ],
+  "iot_summary": [
+    {
+      "sensor_id": 1,
+      "type": "thermostat",
+      "location": "ward-a",
+      "avg_temp": 21.47,
+      "max_temp": 23.3,
+      "avg_cpu": 42.0,
+      "total_samples": 1440
+    },
+    {
+      "sensor_id": 2,
+      "type": "cold-chain",
+      "location": "pharmacy-fridge",
+      "avg_temp": 4.19,
+      "max_temp": 4.8,
+      "avg_cpu": 44.5,
+      "total_samples": 1440
+    },
+    {
+      "sensor_id": 3,
+      "type": "air-quality",
+      "location": "icu-bay-2",
+      "avg_temp": 21.97,
+      "max_temp": 23.1,
+      "avg_cpu": 41.0,
+      "total_samples": 1440
+    },
+    {
+      "sensor_id": 4,
+      "type": "edge-gateway",
+      "location": "server-rack-1",
+      "avg_temp": 42.15,
+      "max_temp": 44.5,
+      "avg_cpu": 40.5,
+      "total_samples": 1440
+    }
+  ],
+  "candles": [
+    {
+      "bucket": "2026-12-05T14:39:00+00:00",
+      "symbol": "BTC/USD",
+      "open": 96412.04,
+      "high": 96609.78,
+      "low": 96412.04,
+      "close": 96609.78,
+      "volume": 50.6,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:39:00+00:00",
+      "symbol": "ETH/USD",
+      "open": 3646.67,
+      "high": 3654.15,
+      "low": 3646.67,
+      "close": 3654.15,
+      "volume": 50.6,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:39:00+00:00",
+      "symbol": "SOL/USD",
+      "open": 224.79,
+      "high": 225.26,
+      "low": 224.79,
+      "close": 225.26,
+      "volume": 50.6,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:38:00+00:00",
+      "symbol": "BTC/USD",
+      "open": 96329.84,
+      "high": 96329.84,
+      "low": 96300.46,
+      "close": 96300.46,
+      "volume": 91.1,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:38:00+00:00",
+      "symbol": "ETH/USD",
+      "open": 3643.56,
+      "high": 3643.56,
+      "low": 3642.45,
+      "close": 3642.45,
+      "volume": 91.1,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:38:00+00:00",
+      "symbol": "SOL/USD",
+      "open": 224.6,
+      "high": 224.6,
+      "low": 224.53,
+      "close": 224.53,
+      "volume": 91.1,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:37:00+00:00",
+      "symbol": "BTC/USD",
+      "open": 96726.91,
+      "high": 96726.91,
+      "low": 96493.76,
+      "close": 96493.76,
+      "volume": 74.9,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:37:00+00:00",
+      "symbol": "ETH/USD",
+      "open": 3658.58,
+      "high": 3658.58,
+      "low": 3649.76,
+      "close": 3649.76,
+      "volume": 74.9,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:37:00+00:00",
+      "symbol": "SOL/USD",
+      "open": 225.53,
+      "high": 225.53,
+      "low": 224.99,
+      "close": 224.99,
+      "volume": 74.9,
+      "tick_count": 2
+    },
+    {
+      "bucket": "2026-12-05T14:36:00+00:00",
+      "symbol": "BTC/USD",
+      "open": 96931.56,
+      "high": 96931.56,
+      "low": 96931.56,
+      "close": 96931.56,
+      "volume": 0.0,
+      "tick_count": 1
+    },
+    {
+      "bucket": "2026-12-05T14:36:00+00:00",
+      "symbol": "ETH/USD",
+      "open": 3666.32,
+      "high": 3666.32,
+      "low": 3666.32,
+      "close": 3666.32,
+      "volume": 0.0,
+      "tick_count": 1
+    },
+    {
+      "bucket": "2026-12-05T14:36:00+00:00",
+      "symbol": "SOL/USD",
+      "open": 226.01,
+      "high": 226.01,
+      "low": 226.01,
+      "close": 226.01,
+      "volume": 0.0,
+      "tick_count": 1
+    }
+  ]
+}
