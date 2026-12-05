@@ -39,16 +39,16 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: uv pip install --system -e ".[dev]"
+        run: uv sync --frozen --extra dev
 
       - name: Lint with ruff
-        run: ruff check .
+        run: uv run ruff check .
 
       - name: Run unit and live TimescaleDB tests
-        run: pytest -v
+        run: uv run pytest -v
 
       - name: Run financial and IoT pipeline export
-        run: python -m pipeline.ingest_financial --no-live --ticks 90
+        run: uv run python -m pipeline.ingest_financial --no-live --ticks 90
 
       - name: Upload dashboard artifact
         uses: actions/upload-artifact@v4
